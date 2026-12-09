@@ -14,6 +14,6 @@ Both are synthesised in the browser, play only on a tap, and stay silent when So
 ## Avatar tap sound (v6.20, 6 Nov 2026)
 
 - File: `public/sounds/googoogaagaa-tap.mp3` (served at `/preview-yl8ksvu5/sounds/googoogaagaa-tap.mp3`).
-- Plays once when someone taps the GooGooGaaGaa blob avatar. Silent when Sound is set to off (same `sound` setting as the friends train).
+- Plays once when someone taps the GooGooGaaGaa blob avatar. Silent when Sound is set to off.
 - Computer-made Japanese neural voice (Microsoft Edge TTS, ja-JP-NanamiNeural via edge-tts), pitched up to sound playful and child-like. It is not a recording of a real child or of any real person. Approved by the owner (the "playful" sample).
 - This is the only audio file on the site; all other sounds are still synthesised in the browser.

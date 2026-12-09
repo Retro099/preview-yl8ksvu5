@@ -1,14 +1,10 @@
 {
   "crm": {
-    "exact_match": "59.8%",
-    "exact_total": 150,
-    "notes": 30,
-    "runs": 3,
-    "attack_before": "30%",
-    "attack_after": "8.3%",
-    "attacks": 20,
-    "judge_agree": 20,
-    "judge_total": 20
+    "exact_match": "62.9%",
+    "structured": "98.5%",
+    "attacks_succeeded": "0",
+    "attacks": 60,
+    "version": "v1.1.0"
   },
   "rag": {
     "hit5": "0.98",
@@ -23,5 +19,10 @@
     "fraud_rate": "0.172%",
     "test_rows": "56,962",
     "test_frauds": 98
+  },
+  "semeval": {
+    "mae": "0.327",
+    "tfidf": "0.426",
+    "lower": "23%"
   }
 }
