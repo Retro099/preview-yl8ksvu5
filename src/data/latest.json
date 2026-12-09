@@ -1,32 +1,32 @@
 [
   {
     "repo": "jp-meeting-to-crm-fields",
-    "title": "Verified headline numbers, README screenshot, guardrails for H004 and H019",
-    "url": "https://github.com/Retro099/jp-meeting-to-crm-fields/pull/13",
-    "date": "2026-11-04"
+    "title": "Lead READMEs with released v1.1.0 results",
+    "url": "https://github.com/Retro099/jp-meeting-to-crm-fields/pull/16",
+    "date": "2026-12-09"
   },
   {
-    "repo": "credit-card-fraud-detection",
-    "title": "docs: README evaluation-work upgrade",
-    "url": "https://github.com/Retro099/credit-card-fraud-detection/pull/5",
-    "date": "2026-11-03"
+    "repo": "Retro099",
+    "title": "Refresh profile README for current projects and experience",
+    "url": "https://github.com/Retro099/Retro099/pull/1",
+    "date": "2026-12-09"
   },
   {
-    "repo": "japanese-rag-eval",
-    "title": "docs: README evaluation-work upgrade",
-    "url": "https://github.com/Retro099/japanese-rag-eval/pull/5",
-    "date": "2026-11-03"
+    "repo": "jp-meeting-extraction-service",
+    "title": "Close-out: baseline label (defences off, metadata only), changelog, security policy, status done",
+    "url": "https://github.com/Retro099/jp-meeting-extraction-service/pull/8",
+    "date": "2026-11-29"
   },
   {
-    "repo": "jp-meeting-to-crm-fields",
-    "title": "LangGraph extract-validate-repair agent (optional path)",
-    "url": "https://github.com/Retro099/jp-meeting-to-crm-fields/pull/10",
-    "date": "2026-10-30"
+    "repo": "jp-meeting-extraction-service",
+    "title": "Presentation: recruiter-grade README (EN + full JA), OIDC deploy marked done",
+    "url": "https://github.com/Retro099/jp-meeting-extraction-service/pull/7",
+    "date": "2026-11-29"
   },
   {
-    "repo": "jp-meeting-to-crm-fields",
-    "title": "eval v2: manual spot-check result (20/20 agree)",
-    "url": "https://github.com/Retro099/jp-meeting-to-crm-fields/pull/12",
-    "date": "2026-10-30"
+    "repo": "jp-meeting-extraction-service",
+    "title": "Step 8: review (numbers, claims, links, EN/JA) and generic error responses",
+    "url": "https://github.com/Retro099/jp-meeting-extraction-service/pull/6",
+    "date": "2026-11-29"
   }
 ]

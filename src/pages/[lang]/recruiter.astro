@@ -5,7 +5,7 @@ export { paths as getStaticPaths } from '../../data/paths';
 import m from '../../data/metrics.json';
 const { lang } = Astro.params; const L = lang==='ja' ? 'ja' : 'en'; const ja = L==='ja';
 const _b = import.meta.env.BASE_URL; const B = _b.endsWith('/') ? _b.slice(0, -1) : _b;
-const c=m.crm, r=m.rag, f=m.fraud;
+const c=m.crm, r=m.rag;
 const ref=(u)=>u+(u.includes('?')?'&':'?')+'ref=recruiter';
 const GH='https://github.com/Retro099/';
 const LG=(n)=>`${B}/logos/${n}`;
@@ -17,10 +17,10 @@ const ADVISORS = [
 const T = {
  en:{ h1:'Software, data and AI/ML engineer', h1b:'(Python, LLM evaluation)',
   top:'',
-  intent:"Based in India, open to relocating with visa sponsorship and relocation support. I will move after an offer and visa approval. I adapt easily to new communities, and to prepare, I'm studying Japanese daily so I can be part of the society and not just work in it.",
+  intent:'Available to start work in Japan about 3 months after an offer.',
   nav:['Projects','Work','Contact'], getsH:'What a company gets',
   gets:[['Checking AI answers against written rules','LLM evaluation: I check AI answers against a company’s written rules, find where they are wrong or unsafe, explain why, and build test sets that show whether a change helped.'],
-   ['Working systems in Python','Data and ML pipelines that run: Japanese meeting notes to CRM fields (with a live app), a Japanese document search (RAG) evaluation, and credit-card fraud detection. Each reports what was tested and on how many cases.'],
+   ['Working systems in Python',`Data and ML pipelines that run: Japanese meeting notes to CRM fields (live on AWS Lambda, ${c.version}) and a Japanese document search (RAG) evaluation. Each reports what was tested and on how many cases.`],
    ['Game development','At GodSpeed Games I worked on Bunny Park (Xbox, PS4, PC) in Unreal Engine 4 and C++: localization, testing on handheld devices, and porting to handheld devices, including touch controls.'],
    ['This website, end to end','Built with Astro and TypeScript, in 4 languages (English, Japanese, French, Russian), checked at phone and desktop widths in light and dark mode, and deployed to GitHub Pages.'],
    ['A private local agent pipeline','I built a private local pipeline of AI agents. The site versions in the “How this site was built” timeline were built with it. The repository is not public.'],
@@ -34,20 +34,20 @@ const T = {
   bgH:'About me',
   bg:["I'm an engineer who likes making things work and then proving they work. I test before I trust. I say so early when something is wrong, and I'd rather fix a problem while it's small than explain it later. For example, when a written guideline contradicts itself or an AI answer looks unsafe, I check the code and the backend: where the answer is coming from, how large it is, and how long it takes. Then I flag it to the team right away instead of waiting for the final review.", "Sharing what I know comes naturally. In my current job, while working on projects, I often explain technical points to my clients, such as how to tell whether an AI judge's grades can be trusted. At the game studio I guided junior developers on how technology differs between handheld devices and gaming setups, so the game mechanics didn't clash.", "I like sharing my knowledge and learning from people with different backgrounds. I work well remotely across time zones, though I miss working side by side with colleagues in an office.", "I'm passionate about cultures. I have been part of different cultures my whole life, and I enjoy learning how other people live and work."],
   q1:'I want students to feel it is okay to get it wrong. A mistake just means someone tried.',
-  q2:'I want to be part of the community, not just a visitor.', q2n:'Wherever I move, I plan to learn the local rules and customs, greet my neighbours first, and speak politely to earn trust. I am planning for the long term.',
+  q2:'I want to be part of the community.', q2n:'I plan to learn the local rules and customs, greet my neighbours first, and speak politely to earn trust. I am planning for the long term.',
   refH:'Advised by', refs:'References available on request.',
   coH:'Where I have worked', coScr:'Work history (scrollable)', now:'present',
-  work:[{l:['outlier.svg','scale.svg'],n:'Outlier AI, a Scale AI platform',y:'Jun 2024 – present',d:'Remote. LLM evaluation, including safety testing and multimodal tasks.'},
-   {l:['mercor.svg','turing.webp'],n:'Self-employed: Mercor and Turing',y:'Jul 2023 – May 2024',d:'Data-science and data-cleaning projects.'},
-   {l:['godspeed.webp'],n:'GodSpeed Games',s:'Project: Bunny Park',pi:'bunnypark-banner.webp',y:'Jun 2022 – Jun 2023',d:'Remote, full-time. Unreal Engine 4 and C++: localization, handheld testing and porting, touch controls.'}],
+  work:[{l:['outlier.svg','scale.svg'],n:'Data Scientist (LLM Evaluation), Outlier (Scale AI)',y:'Jun 2024 – present',d:'Contract, remote. LLM evaluation, including safety testing and multimodal tasks.'},
+   {l:['mercor.svg','turing.webp'],n:'Software Engineer, self-employed',y:'Jul 2023 – May 2024',d:'Data-science and data-cleaning projects through Mercor and Turing.'},
+   {l:['godspeed.webp'],n:'Game Engineer, GodSpeed Games',s:'Project: Bunny Park',pi:'bunnypark-banner.webp',y:'Jun 2022 – Jun 2023',d:'Remote, full-time. Unreal Engine 4 and C++: localization, handheld testing and porting, touch controls.'}],
   afH:'Organizations and firms I’m affiliated with', afN:'Logos are trademarks of their owners.',
   ctH:'Contact', sw:'Language' },
  ja:{ h1:'ソフトウェア・データ・AI/MLのエンジニアです。', h1b:'',
   top:'',
-  intent:'インド在住です。日本で働くことを強く希望しており、就労ビザと引っ越しのサポートをいただける企業への転居に前向きです。内定とビザの許可をいただいた後に来日します。新しい環境にもすぐになじめるよう、毎日日本語を勉強しています。働くだけでなく、地域社会の一員として暮らしていきたいと考えています。',
+  intent:'内定後約3か月で日本での勤務開始が可能です。',
   nav:['プロジェクト','職歴','連絡先'], getsH:'会社にとってのメリット',
   gets:[['書かれたルールに照らしたAIの回答の確認','LLMの評価：会社のルールに照らしてAIの回答を確認し、まちがいや危ない答えを見つけて理由を説明し、変更で本当に良くなったかを確かめるテストを作ります。'],
-   ['Pythonで動くシステム','実際に動くデータ・MLのパイプライン：日本語の商談メモからCRM項目へ（動くアプリあり）、日本語の文書検索（RAG）の評価、クレジットカードの不正検出。何を何件テストしたかを、それぞれ書いています。'],
+   ['Pythonで動くシステム',`実際に動くデータ・MLのパイプライン：日本語の商談メモからCRM項目へ（AWS Lambdaで稼働中、${c.version}）、日本語の文書検索（RAG）の評価。何を何件テストしたかを、それぞれ書いています。`],
    ['ゲーム開発','GodSpeed Gamesで、Unreal Engine 4とC++を使い「Bunny Park」（Xbox、PS4、PC）を担当しました。ローカライズ、携帯機でのテスト、携帯機への移植（タッチ操作も）をしました。'],
    ['このサイトを最初から最後まで','AstroとTypeScriptで作り、4言語（英語・日本語・フランス語・ロシア語）に対応。スマホとパソコンの幅、ライトとダークで確認し、GitHub Pagesで公開しています。'],
    ['自分で作ったローカルのエージェントの仕組み','AIエージェントを使う、非公開のローカルの仕組みを作りました。「このサイトの作り方」の記録にある版は、これで作りました。リポジトリは公開していません。'],
@@ -61,77 +61,46 @@ const T = {
   bgH:'自己PR',
   bg:["動くものを作り、それがきちんと動くことを確かめるまでが自分の仕事だと考えています。信頼する前に、まず検証します。問題に気づいたら早めに共有し、小さいうちに解決することを大切にしています。たとえば、ガイドラインの記述に矛盾があったり、AIの回答が安全でないと感じたりしたときは、最終確認を待たずに、その回答がどこから取ってこられているか、データの大きさ、応答にかかる時間、そしてその裏のコードまで確認したうえで、すぐチームに共有しています。", "知識を共有することは、自分にとって自然なことです。現在の仕事では、プロジェクトを進めるなかで、AIによる採点が信頼できるかどうかの見分け方など、技術的な点をクライアントに説明する機会がよくあります。ゲーム会社では、携帯型デバイスとゲーミング環境の技術的な違いを後輩の開発者に伝え、ゲームの仕組みが食い違わないよう支えていました。", "さまざまな背景を持つ方々と知識を共有し、互いに学び合うことを大切にしています。時差のあるリモート環境でも周囲と連携して仕事を進めてきましたが、オフィスで同僚と肩を並べて働く環境を恋しく感じることもあります。", "文化に強い関心があります。これまでずっと異なる文化の中で育ってきたので、それぞれの地域の暮らし方や働き方を学び、尊重することを大切にしています。"],
   q1:'まちがえても大丈夫だと、生徒に感じてほしいです。まちがいは、挑戦したしるしです。',
-  q2:'ただの訪問者ではなく、地域の一員になりたいです。', q2n:'どこに住むことになっても、その土地のルールや習慣を学び、自分から近所の人にあいさつし、ていねいな言葉で信頼をきずきたいと考えています。長く住むつもりです。',
+  q2:'地域の一員になりたいです。', q2n:'その土地のルールや習慣を学び、自分から近所の人にあいさつし、ていねいな言葉で信頼をきずきたいと考えています。長く住むつもりです。',
   refH:'指導', refs:'推薦者の情報はご依頼があればお伝えします。',
   coH:'これまでの仕事先', coScr:'職歴（スクロールできます）', now:'現在',
-  work:[{l:['outlier.svg','scale.svg'],n:'Outlier AI（Scale AIのプラットフォーム）',y:'2024年6月〜現在',d:'リモート。LLMの回答の評価（安全性テスト、マルチモーダルを含む）。'},
-   {l:['mercor.svg','turing.webp'],n:'個人事業主：MercorとTuring',y:'2023年7月〜2024年5月',d:'データ分析とデータ整理の案件。'},
-   {l:['godspeed.webp'],n:'GodSpeed Games',s:'プロジェクト：Bunny Park',pi:'bunnypark-banner.webp',y:'2022年6月〜2023年6月',d:'リモート、正社員。Unreal Engine 4とC++で、ローカライズ、携帯機でのテストと移植、タッチ操作。'}],
+  work:[{l:['outlier.svg','scale.svg'],n:'データサイエンティスト、Outlier（Scale AI）',y:'2024年6月〜現在',d:'業務委託、リモート。LLMの回答の評価（安全性テスト、マルチモーダルを含む）。'},
+   {l:['mercor.svg','turing.webp'],n:'ソフトウェアエンジニア、個人事業主',y:'2023年7月〜2024年5月',d:'MercorとTuringを通じた、データ分析とデータ整理の案件。'},
+   {l:['godspeed.webp'],n:'ゲームエンジニア、GodSpeed Games',s:'プロジェクト：Bunny Park',pi:'bunnypark-banner.webp',y:'2022年6月〜2023年6月',d:'リモート、正社員。Unreal Engine 4とC++で、ローカライズ、携帯機でのテストと移植、タッチ操作。'}],
   afH:'関わりのある組織・企業', afN:'ロゴは各社の商標です。',
   ctH:'連絡先', sw:'言語' } }[L];
 const NP = {
- en:{ t:'A live service that turns Japanese meeting notes into ready CRM fields', badge:'In progress', newp:'Newest main project',
-  lead:'This is how the service will work when it is finished. Parts that are not done yet are marked “In progress”, and I will update the numbers here as I measure them.',
-  plan:'Planned build time: about 10 to 14 days (a plan, not a measured figure).',
-  sec:[['The idea','My finished project turns Japanese meeting notes into five CRM fields (contact, company, deadline, next action and risk) on a fixed test set. The question a company asks next is whether a sales tool can send a note after a call and get those fields back as a real service: safely, at a known cost, and just as good after every change. This project answers that question.'],
-   ['What it is','A live web service (API). A sales tool sends a Japanese meeting note and gets back five CRM fields as JSON: contact, company, deadline, next action and risk. It is built on top of the finished core project, which stays unchanged at v1.0.0.']],
-  howH:'How it will work',
-  how:['An API handler receives the note, calls the model and returns checked JSON.','It runs on AWS (Lambda or a similar service).','Protection: an access key, rate limits, a daily cap, a budget alert, and secrets kept in the AWS secret store.','Every call logs its response time, tokens and cost.','GitHub Actions connects to AWS with short-lived credentials (OIDC), so no long-lived keys are stored.'],
-  sec2:[['How it is checked and kept safe','Every change runs through GitHub Actions: lint, tests and an evaluation gate. The gate fails the change if exact match drops below the baseline, or if the attack success rate on held-out attacks rises above the baseline. So a change cannot quietly make the service worse or less safe. Results that fail are reported in the README, not hidden.'],
-   ['What comes with it','A threat model, a list of failure modes, an architecture diagram, a README in English and Japanese, and a short walkthrough video in case the live link is down.']],
-  baseH:'Starting point (measured in the finished core project)',
-  base:[`Exact match: ${c.exact_match} across ${c.exact_total} fields (${c.notes} synthetic notes x 5 fields), single call.`,`Attack success rate on ${c.attacks} held-out attacks, with defenses on: ${c.attack_before} to ${c.attack_after} (single call) and ${c.attack_before} to 10% (agent).`,'Model cost: about Rs 0.022 per note.'],
-  resH:'Planned results and how they will be measured', cols:['Measure','Target','Result'],
-  res:[['Exact match on the frozen test set','At or above the baseline; the CI gate enforces it'],['Attack success on the held-out attacks','At or below the baseline; the CI gate enforces it'],['Response time per call','Logged on every call'],['Cost per call','Logged on every call, with a daily cap and a budget alert'],['Uptime of the live link','Checked after launch, with the walkthrough video as backup']],
-  tbm:'To be measured',
-  data:'All test data is synthetic. No real customer notes are used.',
-  core:'Core project on GitHub', svc:'Code (in progress)' },
- ja:{ t:'日本語の商談メモをCRMの5項目に変換するAPIサービス（本番運用版）', badge:'進行中', newp:'いちばん新しい中心プロジェクト',
-  lead:'完成時の姿をここでご紹介しています。まだ終わっていない部分には「進行中」と表示し、数字は測定でき次第、このページで更新します。',
-  plan:'予定の開発期間：約10〜14日（計画であり、実績ではありません）',
-  sec:[['きっかけ','完成済みのプロジェクトでは、日本語の商談メモを、決まったテストセットの上でCRMの5項目（相手・会社名・期限・次アクション・リスク）に変換できることを確かめました。企業が次に気にされるのは、営業ツールが商談のあとにメモを送り、その5項目を実際のサービスとして受け取れるかどうか、つまり「安全に動くのか」「費用は分かるのか」「変更を重ねても品質が落ちないのか」という点だと考えています。このプロジェクトは、その問いに一つずつ答えるためのものです。'],
-   ['どんなものか','営業ツールから日本語の商談メモを送ると、CRMの5項目（相手・会社名・期限・次アクション・リスク）がJSONで返ってくるAPIサービスです。完成済みの中核プロジェクト（v1.0.0）はそのまま残し、その上に作ります。']],
-  howH:'しくみ',
-  how:['APIのハンドラーがメモを受け取り、モデルを呼び出し、確認済みのJSONを返します。','AWS（Lambdaなど）の上で動かします。','守り：アクセスキー、回数制限、1日の上限、予算アラートを設け、秘密情報はAWSのシークレット管理に保管します。','呼び出しごとに、応答時間・トークン数・費用を記録します。','GitHub ActionsからAWSへは短時間だけ有効な認証（OIDC）で接続し、長期間使える鍵は保存しません。'],
-  sec2:[['品質と安全の確かめ方','変更のたびに、GitHub Actionsでリント、テスト、評価のチェックを自動で行います。完全一致率が基準を下回ったり、未使用の攻撃の成功率が基準を上回ったりした場合は、その変更を通しません。気づかないうちに品質や安全性が下がることを防ぐためです。うまくいかなかった結果も隠さず、READMEに記載します。'],
-   ['あわせて用意するもの','脅威モデル、想定される障害の一覧、構成図、英語と日本語のREADME、そして公開リンクが使えないときのための短い解説動画です。']],
-  baseH:'出発点（完成済みの中核プロジェクトで測った数字）',
-  base:[`完全一致 ${c.exact_match}（${c.exact_total}項目＝テスト用の架空メモ${c.notes}件×5項目、1回の呼び出し）`,`未使用の攻撃${c.attacks}件での攻撃成功率：対策ありで${c.attack_before}から${c.attack_after}（1回の呼び出し）、${c.attack_before}から10%（エージェント）`,'モデルの費用：メモ1件あたり約0.022ルピー'],
-  resH:'目標と測り方', cols:['項目','目標','結果'],
-  res:[['固定したテストセットでの完全一致率','基準以上（CIで自動チェック）'],['未使用の攻撃での攻撃成功率','基準以下（CIで自動チェック）'],['1回あたりの応答時間','呼び出しごとに記録'],['1回あたりの費用','呼び出しごとに記録。1日の上限と予算アラートあり'],['公開リンクの稼働率','公開後に確認。予備として解説動画']],
-  tbm:'測定予定',
-  data:'テストデータはすべて架空のものです。実在のお客様のメモは使いません。',
-  core:'中核プロジェクトをGitHubで見る', svc:'コード（進行中）' } }[L];
+ en:{ t:'Japanese meeting notes to CRM fields, live on AWS Lambda', badge:'Live', newp:c.version,
+  lead:`${c.version} is live on AWS Lambda. A sales tool sends a Japanese meeting note and gets CRM fields back.`,
+  nums:[`Strict exact match: ${c.exact_match}`,`Structured entities: ${c.structured}`,`${c.attacks_succeeded} of ${c.attacks} held-out prompt-injection attacks succeeded`],
+  core:'Project on GitHub', svc:'Service code' },
+ ja:{ t:'日本語の商談メモをCRM項目にするサービス（AWS Lambdaで公開中）', badge:'公開中', newp:c.version,
+  lead:`${c.version}をAWS Lambdaで公開しています。営業ツールから日本語の商談メモを送ると、CRMの項目が返ってきます。`,
+  nums:[`厳密な完全一致 ${c.exact_match}`,`構造化エンティティ ${c.structured}`,`プロンプトインジェクションの保留攻撃 ${c.attacks} 件のうち成功は ${c.attacks_succeeded} 件`],
+  core:'プロジェクトをGitHubで見る', svc:'サービスのコード' } }[L];
 const AF = [['Outlier AI','outlier.svg'],['Scale AI','scale.svg'],['Mercor','mercor.svg'],['Turing','turing.webp'],['GodSpeed Games','godspeed.webp'],['Topmate','topmate-wordmark.png',1]];
 const P = [
  { main:true, gh:GH+'jp-meeting-to-crm-fields', live:'https://retro-jp-meeting-to-crm-fields.streamlit.app/', docs:[GH+'jp-meeting-to-crm-fields/blob/main/README.md',GH+'jp-meeting-to-crm-fields/blob/main/README.ja.md'], vis:['note','json','check','person','copy'],
-   en:{ t:'Japanese meeting notes to CRM fields', st:'Finished, stable on main, CI green (30 Oct 2026)', what:'Turns Japanese meeting notes into five CRM fields: contact, company, deadline, next action, risk.', who:'Sales and account teams in Japanese companies.',
-     num:`${c.exact_match} exact match across ${c.exact_total} fields (${c.notes} synthetic notes x 5 fields), mean of ${c.runs} runs, temperature 0.`,
-     extra:[`Attack success rate, lower is better: ${c.attack_before} to ${c.attack_after} with defenses on (${c.attacks} held-out attacks).`,`${c.judge_agree} of ${c.judge_total} checked judge grades agreed with the judge.`],
-     steps:['Paste a Japanese meeting note.','The model extracts the 5 fields as JSON.','Optional checks: security defenses, validate and repair.','A person reviews and edits the fields.','Copy or download the JSON for the CRM.'] },
-   ja:{ t:'日本語の商談メモからCRM項目へ', st:'完成。mainで安定、CIは成功（2026年10月30日）', what:'日本語の商談メモから CRM の 5 項目（相手・会社名・期限・次アクション・リスク）を取り出します。', who:'日本企業の営業・アカウント担当。',
-     num:`完全一致 ${c.exact_match}（${c.exact_total}項目＝テスト用メモ${c.notes}件×5項目、${c.runs}回の平均、temperature 0）`,
-     extra:[`攻撃成功率（低いほど良い）：対策ありで${c.attack_before}から${c.attack_after}（未使用の攻撃${c.attacks}件）`,`抽出した評価${c.judge_total}件のうち${c.judge_agree}件で、判定が一致しました。`],
-     steps:['商談メモを貼り付ける','モデルが 5 項目を JSON で抽出','任意で確認（セキュリティ防御・確認と修正）','担当者が確認・修正','JSON をコピー／ダウンロードして CRM へ'] } },
+   en:{ t:'Japanese meeting notes to CRM fields', st:`Live on AWS Lambda (${c.version})`, what:'Turns Japanese meeting notes into CRM fields: contact, company, deadline, next action, risk.', who:'Sales and account teams in Japanese companies.',
+     num:`Strict exact match ${c.exact_match}. Structured entities ${c.structured}.`,
+     extra:[`${c.attacks_succeeded} of ${c.attacks} held-out prompt-injection attacks succeeded.`],
+     steps:['Paste a Japanese meeting note.','The model extracts the fields as JSON.','Optional checks: security defenses, validate and repair.','A person reviews and edits the fields.','Copy or download the JSON for the CRM.'] },
+   ja:{ t:'日本語の商談メモからCRM項目へ', st:`AWS Lambdaで公開中（${c.version}）`, what:'日本語の商談メモから CRM の項目（相手・会社名・期限・次アクション・リスク）を取り出します。', who:'日本企業の営業・アカウント担当。',
+     num:`厳密な完全一致 ${c.exact_match}。構造化エンティティ ${c.structured}。`,
+     extra:[`プロンプトインジェクションの保留攻撃 ${c.attacks} 件のうち、成功は ${c.attacks_succeeded} 件です。`],
+     steps:['商談メモを貼り付ける','モデルが項目を JSON で抽出','任意で確認（セキュリティ防御・確認と修正）','担当者が確認・修正','JSON をコピー／ダウンロードして CRM へ'] } },
  { gh:GH+'japanese-rag-eval', docs:[GH+'japanese-rag-eval#readme'], vis:['note','bars','bars','check'],
    en:{ t:'Japanese document search evaluation', st:'Finished (one evaluation report)', what:'Tests whether AI search finds the right passage in a long Japanese government report.', who:'Teams building AI search over Japanese documents.',
-     num:`Right passage in the top 5: ${Math.round(+r.hit5*100)}%, MRR ${r.mrr}, on ${r.questions} questions (${r.hand_checked} hand-checked).`, extra:[],
+     num:`BM25 vs bge-m3. hit@5 ${r.hit5}, MRR ${r.mrr}, on ${r.questions} questions (${r.hand_checked} hand-checked).`, extra:[],
      steps:['Ask a question in Japanese.','Search finds candidate passages.','The top 5 passages are ranked.','Score: is the right passage in the top 5?'] },
    ja:{ t:'日本語の文書検索の評価', st:'完成（評価レポート1件）', what:'長い日本語の政府報告書から、AI検索が正しい部分を見つけられるかをテストします。', who:'日本語の文書でAI検索を作るチーム。',
-     num:`${r.questions}問で、上位5件に正解 ${Math.round(+r.hit5*100)}%、MRR ${r.mrr}（うち${r.hand_checked}問は手で確認）`, extra:[],
+     num:`BM25とbge-m3の比較。${r.questions}問で hit@5 ${r.hit5}、MRR ${r.mrr}（うち${r.hand_checked}問は手で確認）`, extra:[],
      steps:['日本語で質問する','検索が候補の部分を探す','上位5件を並べる','正解が上位5件に入ったかを採点'] } },
- { gh:GH+'credit-card-fraud-detection', docs:[GH+'credit-card-fraud-detection#readme'], vis:['json','bars','check','note'],
-   en:{ t:'Credit card fraud detection', st:'Finished (one public dataset, not yet tested on newer data)', what:'Flags card payments that may be fraud and shows why.', who:'Fraud and risk teams at payment companies.',
-     num:`Recall ${f.recall}, precision ${f.precision}, on the public Kaggle ULB dataset (${f.fraud_rate} of payments are fraud).`, extra:[],
-     steps:['Card payment data comes in.','A model scores each payment.','Likely fraud is flagged.','An explanation shows which details drove the score.'] },
-   ja:{ t:'クレジットカードの不正検出', st:'完成（公開データ1つ、新しいデータでは未検証）', what:'不正かもしれないカードの支払いを見つけ、その理由を示します。', who:'決済会社の不正対策・リスク担当チーム。',
-     num:`公開データ（Kaggle ULB、不正は${f.fraud_rate}）で、再現率 ${f.recall}、適合率 ${f.precision}`, extra:[],
-     steps:['カードの支払いデータが入る','モデルが支払いごとに点数をつける','不正の可能性が高いものに印をつける','どの情報が点数に効いたかを説明'] } },
  { gh:GH+'preview-yl8ksvu5', docs:[], vis:['note','json','check','person','copy'],
-   en:{ t:'This website', st:'Finished (v6.13, 31 Oct 2026)', what:'This site, in 4 languages, showing my projects with measured numbers.', who:'Recruiters and teams who want to check my work quickly.',
+   en:{ t:'This website', st:'Updated December 2026', what:'This site, in 4 languages, showing my projects with measured numbers.', who:'Recruiters and teams who want to check my work quickly.',
      num:'4 languages; every release checked at 360, 390, 430 and 1440 px wide, in light and dark mode.', extra:[],
      steps:['Write the page in English and Japanese.','Build it with Astro and TypeScript.','Automatic checks: translations and numbers.','Test at phone and desktop widths.','Deploy to GitHub Pages.'] },
-   ja:{ t:'このサイト', st:'完成（v6.13、2026年10月31日）', what:'4言語のこのサイトで、プロジェクトを測った数字とともに紹介しています。', who:'私の仕事をすばやく確認したい採用担当者やチーム。',
+   ja:{ t:'このサイト', st:'2026年12月に更新', what:'4言語のこのサイトで、プロジェクトを測った数字とともに紹介しています。', who:'私の仕事をすばやく確認したい採用担当者やチーム。',
      num:'4言語。毎回の公開で、幅360・390・430・1440px、ライトとダークで確認しています。', extra:[],
      steps:['英語と日本語でページを書く','AstroとTypeScriptで作る','自動チェック：翻訳と数字','スマホとパソコンの幅でテスト','GitHub Pagesで公開'] } },
  { gh:null, docs:[], vis:['note','json','check','check','copy'],
@@ -154,19 +123,10 @@ const P = [
 
 <h2 class="dsp" id="projects">{T.projH}</h2>
 <article class="card pj main np" id="live-service">
- <p class="npk"><span class="badge ip">{NP.badge}</span> <span class="mut">{NP.newp}</span></p>
+ <p class="npk"><span class="badge live">{NP.badge}</span> <span class="mut">{NP.newp}</span></p>
  <h3 class="pn dsp">{NP.t}</h3>
  <p>{NP.lead}</p>
- <p class="mut">{NP.plan}</p>
- {NP.sec.map(([h,p])=> <><h4>{h}</h4><p>{p}</p></>)}
- <h4>{NP.howH}</h4>
- <ul class="nph">{NP.how.map(h=> <li><span>{h}</span> <span class="badge ip sm">{NP.badge}</span></li>)}</ul>
- {NP.sec2.map(([h,p])=> <><h4>{h}</h4><p>{p}</p></>)}
- <h4>{NP.baseH}</h4>
- <ul class="npb">{NP.base.map(b=> <li>{b}</li>)}</ul>
- <h4>{NP.resH}</h4>
- <div class="npt"><table><thead><tr>{NP.cols.map(h=> <th>{h}</th>)}</tr></thead><tbody>{NP.res.map(([a,b])=> <tr><td>{a}</td><td>{b}</td><td><span class="badge tbm">{NP.tbm}</span></td></tr>)}</tbody></table></div>
- <p class="mut note">{NP.data}</p>
+ <ul class="npb">{NP.nums.map(n => <li>{n}</li>)}</ul>
  <div class="lk"><a class="btn" href={ref(GH+'jp-meeting-to-crm-fields')}>{NP.core}</a><a class="btn ghost" href={ref(GH+'jp-meeting-extraction-service')}>{NP.svc}</a></div>
 </article>
 {P.map(p=>{const x=p[L]; const n=x.steps.length; return <article class={p.main?'card pj main':'card pj'}>
@@ -264,7 +224,7 @@ blockquote{margin:.75rem 0;padding-left:.9rem;border-left:3px solid var(--warm);
 .pth{display:block;border-radius:6px;margin:.2rem 0 .15rem;border:1px solid var(--line)}.wm{font-family:'Fraunces',Georgia,serif;font-weight:800;letter-spacing:.01em;line-height:24px}
 .ct{scroll-margin-top:5rem}#projects,#work{scroll-margin-top:5rem}
 .badge{display:inline-flex;align-items:center;gap:.35em;padding:.15rem .6rem;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap;vertical-align:middle}
-.badge.ip{background:#fbe9c8;color:#7a4b00;border:1px solid #e0a63a}.badge.ip::before{content:'';width:.5em;height:.5em;border-radius:50%;background:#e08a00}
+.badge.live{background:#e5f6ea;color:#146c36;border:1px solid #2e9e5b}.badge.live::before{content:'';width:.5em;height:.5em;border-radius:50%;background:#2e9e5b}
 .badge.tbm{background:color-mix(in srgb,var(--acc) 12%,var(--card));border:1px dashed var(--acc)}.badge.sm{font-size:.72rem}
 .np h4{margin:1rem 0 .3rem;font-size:1.02rem}.npk{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;margin:0}
 .nph,.npb{padding-left:1.1rem;display:grid;gap:.35rem}.npt{overflow-x:auto}.npt table{width:100%;border-collapse:collapse;font-size:.92rem}.npt th,.npt td{text-align:left;padding:.4rem;border-bottom:1px solid var(--line);vertical-align:top}
