@@ -14,8 +14,8 @@ const fmt = (d:string) => { const [y,mo,da] = d.split('-').map(Number); return j
 const c = m.crm;
 const now = ja ? nowJa : nowEn;
 const homeDesc = ja
-  ? 'できることの紹介です。ソフトウェア、データ、AI/MLの仕事と、エージェントチームでの調べ方・作り方。'
-  : 'An introduction to the work Prithivi Raj Mohanta can do, and how he researches and builds with an agent team.';
+  ? 'ゲーム開発、ソフトウェア、AI/MLで約4年。LLMのシステムを設計から公開まで作ります。AgentRiskと、AWS Lambda上の商談メモのサービスを含みます。'
+  : 'Engineer with about 4 years across games, software and AI/ML. He builds LLM systems end to end, including AgentRisk and a meeting-notes service on AWS Lambda.';
 ---
 <style>.start{margin:.7rem 0 0;padding:.55rem .8rem;border:1px dashed var(--line);border-radius:12px;background:var(--card)}.startb{font:inherit;font-weight:700;min-height:44px;padding:0 .2rem;border:0;background:none;color:var(--acc);text-decoration:underline;cursor:pointer}.startb:focus-visible{outline:3px solid var(--acc);outline-offset:2px}</style>
 <Base lang={lang} title={ja?'ソフトウェア、データ、AI/ML':'Software, data and AI/ML'} description={homeDesc}>
@@ -26,18 +26,18 @@ const homeDesc = ja
 {ja ? <>
 <p class="hi">こんにちは。</p>
 <h1>{SITE_NAME}</h1>
-<p class="title">ソフトウェア、データ、AI/ML。できることの紹介です。</p>
-<a class="reccard" href={`${B}/${lang}/recruiter/?ref=home`}><span class="rck">採用担当の方へ</span><span class="rct">30秒でわかる概要</span><span class="rca" aria-hidden="true">→</span></a>
-<p class="lead">仕事で使うAIを作り、テストしています。日本語の文書、AIの評価、セキュリティのテストです。このサイトは、その仕事の入口です。</p>
+<p class="title">ソフトウェア、データ、AI/MLのエンジニアです。約4年です。</p>
+<a class="reccard" href={`${B}/${lang}/recruiter/?ref=home`}><span class="rck">採用担当の方へ</span><span class="rct">職歴とプロジェクト</span><span class="rca" aria-hidden="true">→</span></a>
+<p class="lead">ゲーム開発、ソフトウェア、AI/MLをあわせて約4年です。LLMのシステムを、設計から公開まで作っています。日本語の商談メモのサービス（AWS Lambda）、日本語の検索評価、そしてAgentRiskです。</p>
 <p>いまの研究は <a href={`${B}/${lang}/projects/agentrisk/`} translate="no">SemEval-2027 Task 10 AgentRisk</a> です。開発段階のシステムで、エージェントの行動系列におけるリスクを扱います。</p>
 <FindMe lang={lang}/>
 <p class="start">仕事、プロジェクト、相談の案内をまとめています。どこから見ればいいか迷ったら、<button type="button" class="startb" data-guide-open>サイトガイド</button>をタップしてください。</p>
 </> : <>
 <p class="hi">Hello, I'm</p>
 <h1>{SITE_NAME}</h1>
-<p class="title">Software, data and AI/ML. An introduction to the work I can do.</p>
-<a class="reccard" href={`${B}/${lang}/recruiter/?ref=home`}><span class="rck">For recruiters</span><span class="rct">30-second summary</span><span class="rca" aria-hidden="true">→</span></a>
-<p class="lead">I build and test AI for real work: Japanese documents, evaluation and security testing. This site is the front door for that work, and for research and coaching.</p>
+<p class="title">Software, data and AI/ML engineer. About 4 years.</p>
+<a class="reccard" href={`${B}/${lang}/recruiter/?ref=home`}><span class="rck">For recruiters</span><span class="rct">Work history and projects</span><span class="rca" aria-hidden="true">→</span></a>
+<p class="lead">Engineer with about 4 years across game development, software and AI/ML. I build and ship LLM systems end to end: a Japanese meeting-notes service on AWS Lambda, Japanese retrieval evaluation, and AgentRisk.</p>
 <p>Current research: <a href={`${B}/${lang}/projects/agentrisk/`}>SemEval-2027 Task 10 AgentRisk</a>, a development-stage system for risk in multi-turn agent trajectories.</p>
 <FindMe lang={lang}/>
 <p class="start"><span>Not sure where to start?</span> <button type="button" class="startb" data-guide-open>Open the site guide</button></p>
@@ -47,7 +47,7 @@ const homeDesc = ja
 
 <section class="card npc" aria-labelledby="np-h"><p class="npk"><span class="badge live">{ja?'公開中':'Live'}</span> <span class="mut">{c.version}</span></p><h2 id="np-h">{ja?'日本語の商談メモをCRM項目にするサービス':'Meeting notes to CRM fields'}</h2><p>{ja?`${c.version}をAWS Lambdaで公開しています。測った結果はプロジェクトのページにまとめています。`:`${c.version} is live on AWS Lambda. The measured result is written up on the project page.`}</p><a class="btn" href={`${B}/${lang}/projects/meeting-notes-to-crm/`}>{ja?'プロジェクトのページ →':'Project page →'}</a></section>
 <style>.npc{border-top:3px solid #2e9e5b;margin:1.2rem 0}.npc h2{margin:.4rem 0}.npk{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0}.badge{display:inline-flex;align-items:center;gap:.35em;padding:.15rem .6rem;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap}.badge.live{background:#e5f6ea;color:#146c36;border:1px solid #2e9e5b}.badge.live::before{content:'';width:.5em;height:.5em;border-radius:50%;background:#2e9e5b}</style>
-<section id="projects" aria-labelledby="pj-h"><h2 id="pj-h">{ja?'プロジェクト：それぞれが示すこと':'Projects: what each one shows'}</h2><p class="mut">{ja?'どのプロジェクトも、テストのしかたと弱い点を、そのページに書いています。':'Each project page says how it was tested and where it falls short.'}</p><FlashDeck lang={lang}/></section>
+<section id="projects" aria-labelledby="pj-h"><h2 id="pj-h">{ja?'プロジェクト：それぞれが示すこと':'Projects: what each one shows'}</h2><p class="mut">{ja?'各プロジェクトのページに、測り方と限界を書いています。':'Each project page records how it was measured and where it falls short.'}</p><FlashDeck lang={lang}/></section>
 
 <section class="split" id="now">
 <div class="card"><h2>{ja?'いま':'Now'}</h2>
@@ -66,7 +66,7 @@ const homeDesc = ja
 </div></section>
 
 <div class="hrow">
-<section class="card hstrip" aria-label={ja?'エージェントチームとの仕事':'Work with an agent team'}><p>{ja?'エージェントチームで調べ、作ります。決めるのも確認するのも自分です。':'I research and build with an agent team. I decide and check the work myself.'}</p><a class="btn" href={`${B}/${lang}/work/`}>{ja?'仕事の依頼':'Work with me'}</a></section>
+<section class="card hstrip" aria-label={ja?'エージェントチームとの仕事':'Work with an agent team'}><p>{ja?'エージェントチームで調べ、作ります。決めるのも、出荷前に確かめるのも自分です。':'I research and build with an agent team. I decide what ships, and I verify every result.'}</p><a class="btn" href={`${B}/${lang}/work/`}>{ja?'仕事の依頼':'Work with me'}</a></section>
 <section class="card hstrip" aria-label={ja?'わたしのエージェントチーム':'My team of agents'}><div class="mini"><a href={`${B}/${lang}/team/`}><span class="chw"><Blob fill="#F6CFD8" acc="study"/></span><span class="chw"><Blob fill="#D9E3F3" acc="github"/></span><span class="chw"><Blob fill="#FFF8EC" acc="site"/></span><span class="lk">{ja?'わたしのエージェントチーム →':'My team of agents →'}</span></a></div></section>
 </div>
 

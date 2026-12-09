@@ -9,19 +9,19 @@ const GROUPS = [...new Set(ENT.map(e=>e.d))].sort().reverse().map(d=>[d, ENT.fil
 export { paths as getStaticPaths } from '../../data/paths';
 const { lang } = Astro.params; const ja = lang==='ja';
 const T = ja ? {
- title:'わたしのエージェントチーム', eb:'仕事の進め方', line:'すべて自分で決めて、ぜんぶ自分で確認しています。',
+ title:'わたしのエージェントチーム', eb:'仕事の進め方', line:'決めるのも、出荷前に確かめるのも、自分です。',
  hist:'このサイトの作り方', histNote:'ひとつの記録です：エージェントと作ったサイトの版。時間はインド時間（IST）。',
  facts:'最初のコミット 2026年10月25日 14:22（IST）', ag:'エージェントと作った', scr:'サイトの記録（スクロールできます）', now:'この版',
  doH:'エージェントがすること', doL:['調べものと出典さがし','書類の下書き','勉強とまちがいの記録','コードを作ってテストする'],
  
- meH:'わたしがすること', meL:['決める','すべての内容を確認する','送るものは、すべて自分で送る'],
+ meH:'わたしがすること', meL:['決める','出荷前に、すべての結果を確かめる','送るものは、すべて自分で送る'],
 } : {
- title:'My team of agents', eb:'How I work', line:'I decide and check everything myself.',
+ title:'My team of agents', eb:'How I work', line:'I decide what ships, and I verify every result.',
  hist:'How this site was built', histNote:'One timeline: site versions built with my agents. All times are IST.',
  facts:'First commit 25 Oct 2026, 14:22 IST', ag:'Built with agents', scr:'Site timeline (scrollable)', now:'this version',
  doH:'What agents do here', doL:['Research and sourcing','Drafting documents','Tracking study and mistakes','Building and testing code'],
  
- meH:'What I do', meL:['Decide','Check every claim','Send everything myself'],
+ meH:'What I do', meL:['Decide','Verify every result before it ships','Send everything myself'],
 };
 ---
 <Base lang={lang} page="team" title={T.title} description={ja?'調べて作るときに使うエージェントチームと、このサイトの版の記録です。':'The agent team used to research and build, and the version history of this site.'}>
