@@ -47,7 +47,7 @@ export const projects = [
   en:{ title:'Turning Japanese sales meetings into CRM fields',
     desc:'A live AWS Lambda service that turns Japanese meeting notes into CRM fields, with measured prompt-injection tests.',
     line:`An AI reads notes from a sales meeting and fills in the customer record, while refusing hidden instructions in the text. ${c.version} is live on AWS Lambda.`,
-    purpose:'Sales staff spend time copying meeting notes into CRM forms. I wanted an AI to do this for Japanese notes, and to be hard to trick.',
+    purpose:'Sales staff spend time copying meeting notes into CRM forms. I built a system that does this for Japanese notes and resists hidden instructions.',
     why:'A large language model reads the free text; a fixed field schema keeps the output checkable. Guard rules sit in front of the model because notes can contain text that tries to give the AI new orders.',
     did:'I wrote the extraction code, the scoring and the tests, and set up automatic tests on every change. The service repository records a frozen test set, a three-run mean, and a v1.2 backlog.',
     result:`Strict exact match is ${c.exact_match}. Structured entities are ${c.structured}. ${c.attacks_succeeded} of ${c.attacks} held-out prompt-injection attacks succeeded. ${c.version} is live on AWS Lambda.`,

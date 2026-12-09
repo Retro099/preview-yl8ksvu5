@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import Contact from '../../components/Contact.astro';
 import CvDownloads from '../../components/CvDownloads.astro';
 import m from '../../data/metrics.json';
-import { experience, education, roleTitle, yearsLine, baseLine, japaneseLine } from '../../data/profile';
+import { experience, education, roleTitle, yearsLine, baseLine, japaneseLine, aboutBlurb } from '../../data/profile';
 export { paths as getStaticPaths } from '../../data/paths';
 const { lang } = Astro.params; const ja = lang==='ja';
 const _b = import.meta.env.BASE_URL; const B = _b.endsWith('/') ? _b.slice(0, -1) : _b;
@@ -27,7 +27,6 @@ const T = ja ? {
  page:'プロジェクトのページ', scores:'集計スコア（JSON）', gh:'GitHub', svc:'サービスのコード', live:'動くアプリを試す',
  rag:'日本語の検索評価（bge-m3、BM25）', fraud:'クレジットカード不正の検知（XGBoost、SHAP）',
  work:'職歴', edu:'学歴', about:'自己紹介',
- aboutP:['AIの回答を、案件に書かれたルールと照らして確認します。危ない答えがないかも見て、その裏のコードも読みます。何がなぜ失敗したかを、チームが動けるうちに文章で残します。','技術的な点を分かりやすい言葉で説明することと、ほかの人の働き方から学ぶことが好きです。'],
  ref:'指導', contact:'連絡先',
  slow:'モデル提供元が混雑している時は、遅くなることがあります。',
 } : {
@@ -44,7 +43,6 @@ const T = ja ? {
  page:'Project page', scores:'Aggregate scores (JSON)', gh:'GitHub', svc:'Service code', live:'Try the live app',
  rag:'Japanese retrieval evaluation (bge-m3, BM25)', fraud:'Credit-card fraud detection (XGBoost, SHAP)',
  work:'Work', edu:'Education', about:'About',
- aboutP:['I check an AI answer against the written rules for the task, including when the answer looks unsafe, and I read the code behind it. I write down what failed and why, early enough that the team can act on it.','I like explaining a technical point in plain language, and I like learning how other people work.'],
  ref:'Advised by', contact:'Contact',
  slow:'May be slow when the model provider is busy.',
 };
@@ -95,7 +93,7 @@ const desc = ja
 <p>{ja?education.ja:education.en}</p>
 
 <h2 class="dsp">{T.about}</h2>
-<div class="card">{T.aboutP.map(p => <p>{p}</p>)}</div>
+<div class="card"><p>{ja?aboutBlurb.ja:aboutBlurb.en}</p></div>
 
 <h2 class="dsp">{T.ref}</h2>
 <ul class="adv">{ADVISORS.map(a => <li class="card"><span class="advl">{T.ref}</span><a class="advn" href={`mailto:${a.email}`}>{a.name}</a><span class="advi">{ja?a.instJa:a.inst}</span><span class="adve">{a.email}</span></li>)}</ul>

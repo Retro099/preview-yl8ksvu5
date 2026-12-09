@@ -6,7 +6,7 @@ const { lang } = Astro.props; const ja = lang==='ja';
 ---
 <div class="deckw">
 <p class="hint mut small" aria-hidden="true">{ja?'← 左右にスワイプ · タップで裏返す →':'← Swipe · tap a card to flip →'}</p>
-<div class="agbar"><span class="adot" aria-hidden="true"></span><strong>{ja?'エージェントボード':'Agent board'}</strong><span class="mut small">{ja?'たのんだときに動きます。結果はすべて自分で確認します。':'Ready when I ask. I review every result.'}</span></div>
+<div class="agbar"><span class="adot" aria-hidden="true"></span><strong>{ja?'エージェントボード':'Agent board'}</strong><span class="mut small">{ja?'たのんだときに動きます。結果は出荷前に自分で確かめます。':'Ready when I ask. I verify every result before it ships.'}</span></div>
 <div class="deck team" data-deck>
 {team.map(m => { const t = ja ? m.ja : m.en; return (
 <div class="fc tm" data-agent={m.id}>
