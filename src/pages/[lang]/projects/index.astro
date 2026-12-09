@@ -1,12 +1,13 @@
 ---
 import Base from '../../../layouts/Base.astro'; import J from '../../../components/J.astro';
 export { paths as getStaticPaths } from '../../../data/paths';
-import { projects } from '../../../data/projects'; import FlashDeck from '../../../components/FlashDeck.astro'; import { skills } from '../../../data/profile';
+import FlashDeck from '../../../components/FlashDeck.astro'; import { skills } from '../../../data/profile';
 const { lang } = Astro.params; const ja = lang==='ja';
 const _b = import.meta.env.BASE_URL; const B = _b.endsWith('/') ? _b.slice(0, -1) : _b;
 ---
-<Base lang={lang} page="projects" title={ja?'プロジェクト':'Projects'}>
+<Base lang={lang} page="projects" title={ja?'プロジェクト':'Projects'} description={ja?'AgentRisk、商談メモからCRM、日本語の文書検索。':'AgentRisk, Japanese meeting notes to CRM fields, and Japanese document search.'}>
 <h1>{ja?'プロジェクト':'Projects'}</h1>
+<p class="mut">{ja?'それぞれの測った結果は、プロジェクトのページに一度だけ詳しく書いています。':'The measured result for each project is written up once, on its project page.'}</p>
 <FlashDeck lang={lang}/>
-<section class="narrow skillsec"><h2>{ja?'スキル':'Skills'}</h2><ul class="skills bento">{skills.map(([e,j,he,hj,sl]) => <li><strong class="sk">{ja?j:e}</strong>{he && <span class="use"><span class="ul">{ja?'会社での使い方：':'How this helps a company: '}</span>{ja?hj:he}{sl ? <> <a href={`${B}/${lang}/projects/${sl}/`}>{ja?'プロジェクトを見る':'See the project'}<span class="sr"> ({ja?j:e})</span></a></> : null}</span>}</li>)}</ul></section>
+<section class="narrow skillsec"><h2>{ja?'スキル':'Skills'}</h2><ul class="skills bento">{skills.map(([e,j,he,hj,sl,url]) => <li><strong class="sk">{ja?j:e}</strong>{he && <span class="use"><span class="ul">{ja?'会社での使い方：':'How this helps a company: '}</span>{ja?hj:he}{sl ? <> <a href={`${B}/${lang}/projects/${sl}/`}>{ja?'プロジェクトを見る':'See the project'}<span class="sr"> ({ja?j:e})</span></a></> : url ? <> <a href={url}>GitHub<span class="sr"> ({ja?j:e})</span></a></> : null}</span>}</li>)}</ul></section>
 </Base>

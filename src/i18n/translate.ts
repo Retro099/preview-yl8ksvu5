@@ -1,7 +1,7 @@
-import fr from './fr.json'; import ru from './ru.json';
-const D: Record<string, Record<string,string>> = { fr, ru };
+import fr from './fr.json';
+const D: Record<string, Record<string,string>> = { fr };
 const esc = (s:string) => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-export function translateHtml(html: string, lang: 'fr'|'ru') {
+export function translateHtml(html: string, lang: 'fr') {
   const d = D[lang];
   const keys = Object.keys(d).filter(k => d[k]).sort((a,b) => b.length - a.length);
   // 1) exact text between tags (trimmed) and exact attribute values; 2) longer raw snippets (keys containing '<').

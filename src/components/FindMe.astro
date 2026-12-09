@@ -1,0 +1,21 @@
+---
+// Profile links already in site config. No extra destinations.
+import { CONTACT as C } from '../config';
+const { lang } = Astro.props;
+const ja = lang==='ja';
+const fr = lang==='fr';
+const label = ja ? 'プロフィール' : fr ? 'Me trouver' : 'Find me';
+const links = [
+  [ja?'メール（Proton Mail）':fr?'E-mail (Proton Mail)':'Email (Proton Mail)', `mailto:${C.email}`],
+  [ja?'メール（Gmail）':fr?'E-mail (Gmail)':'Email (Gmail)', `mailto:${C.gmail}`],
+  ['GitHub', C.github],
+  ['LinkedIn', C.linkedin],
+  ['Topmate', C.topmate],
+];
+---
+<nav class="findme" aria-label={label}><span class="findk">{label}</span>{links.map(([name, href]) => <a href={href}>{name}</a>)}</nav>
+<style>
+.findme{display:flex;flex-wrap:wrap;gap:.15rem 1rem;align-items:center;margin:1rem 0 0}
+.findk{font-weight:700;color:var(--acc)}
+.findme a{min-height:44px;display:inline-flex;align-items:center}
+</style>

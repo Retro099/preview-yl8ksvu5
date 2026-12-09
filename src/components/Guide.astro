@@ -4,17 +4,25 @@ import Avatar from './Avatar.astro';
 const { lang } = Astro.props;
 const T:any = {
  en:{th:'Want a tour of the site?',need:'Want a quick tour?',open:'Open the site guide',how:'Want a quick tour?',tour:'Tour of the site',proj:'Projects',contact:'Contact',x:'Close the guide',next:'Next',back:'Back',end:'End',
-  s:['This is Home. It shows my latest projects and what I am doing now.','Projects: each one shows what I built and how I tested it.','About: who I am and how I got into AI.','Work with me: paid projects and how they work.','Talk: 1:1 chats and guides on Topmate.','Team: Pip, Sora and the other AI tools that help me. I decide and check everything.']},
+  s:['This is Home. It introduces the work I can do, and what I am doing now.','Projects: AgentRisk, the meeting-notes service, and how I tested them.','About: who I am, my education and my work.','Work with me: how I research and build with an agent team.','Talk: how I research and prepare. Booking and payment stay on Topmate.','Team: the agents that help me research and build. I decide and check everything.']},
  ja:{th:'サイトを案内しましょうか？',need:'かんたんに案内しましょうか？',open:'サイトの案内を開く',how:'かんたんに案内しましょうか？',tour:'サイトの案内',proj:'プロジェクト',contact:'連絡する',x:'案内を閉じる',next:'次へ',back:'戻る',end:'終わる',
-  s:['ここがホームです。最新のプロジェクトと、いまの活動をのせています。','プロジェクト：作ったものと、そのテスト方法をのせています。','自己紹介：わたしのことと、AIの仕事を始めたきっかけです。','依頼：有料プロジェクトと、その進め方です。','相談：Topmateでの1対1の相談とガイドです。','チーム：ピップやそらなど、わたしを手伝うAIツールです。決めるのも確認するのも、わたしです。']},
+  s:['ここがホームです。できることと、いまの活動を紹介しています。','プロジェクト：AgentRisk、商談メモのサービス、そしてテストの方法です。','自己紹介：わたしのこと、学歴、職歴です。','依頼：エージェントチームで調べ、作る方法です。','相談：調べて準備する方法です。予約と支払いはTopmateです。','チーム：調べることも作ることも手伝うエージェントです。決めるのも確認するのも、わたしです。']},
  fr:{th:'Une visite du site ?',need:'Une visite rapide ?',open:'Ouvrir le guide du site',how:'Une visite rapide ?',tour:'Visite du site',proj:'Projets',contact:'Contact',x:'Fermer le guide',next:'Suivant',back:'Retour',end:'Terminer',
-  s:['Voici l’accueil. Il montre mes derniers projets et ce que je fais en ce moment.','Projets : chaque projet montre ce que j’ai construit et comment je l’ai testé.','À propos : qui je suis et comment je suis arrivé à l’IA.','Travailler avec moi : des projets payants, et comment ça se passe.','Parler avec moi : des échanges et des guides sur Topmate.','Équipe : Pip, Sora et les autres outils d’IA qui m’aident. Je décide et je vérifie tout.']},
- ru:{th:'Хотите экскурсию по сайту?',need:'Хотите быструю экскурсию?',open:'Открыть гида по сайту',how:'Хотите быструю экскурсию?',tour:'Экскурсия по сайту',proj:'Проекты',contact:'Контакты',x:'Закрыть гида',next:'Далее',back:'Назад',end:'Готово',
-  s:['Это главная. Здесь мои последние проекты и то, чем я занят сейчас.','Проекты: у каждого видно, что я сделал и как проверял.','Обо мне: кто я и как пришёл в AI.','Работа со мной: платные проекты и как всё устроено.','Поговорить: беседы и гиды на Topmate.','Команда: Пип, Сора и другие AI-инструменты, которые мне помогают. Решаю и проверяю всё я сам.']},
+  s:['Voici l’accueil. Il présente ce que je sais faire, et ce que je fais en ce moment.','Projets : AgentRisk, le service de notes de réunion, et la façon dont je les ai testés.','À propos : qui je suis, mes études et mon parcours.','Travailler avec moi : comment je cherche et je construis avec une équipe d’agents.','Parler : comment je cherche et je prépare. La réservation et le paiement restent sur Topmate.','Équipe : les agents qui m’aident à chercher et à construire. Je décide et je vérifie tout.']},
 };
-const t = T[lang] ?? T.en; const B = import.meta.env.BASE_URL.replace(/\/$/,'');
+const rec = {
+ en:['This page is for recruiters: role, start date, Japanese and CV downloads.','Projects: AgentRisk first, then the meeting-notes service.','Work history, newest first, then education.','A short about, then advisors and contact.'],
+ ja:['採用担当者向けのページです。職種、開始時期、日本語、CVのダウンロードです。','プロジェクト：AgentRiskが先で、その次が商談メモのサービスです。','職歴は新しい順、その次が学歴です。','短い自己紹介のあと、指導者と連絡先です。'],
+ fr:['Cette page est pour les recruteurs : poste, date de début, japonais et CV.','Projets : AgentRisk d’abord, puis le service de notes de réunion.','Parcours, du plus récent au plus ancien, puis les études.','Un court texte, puis les personnes qui me conseillent et le contact.'],
+};
+const base = T[lang] ?? T.en;
+const t = Astro.props.recruiter ? { ...base, s: rec[lang] ?? rec.en } : base;
+const sel = Astro.props.recruiter
+  ? ['h1.dsp','#projects','#work','#contact']
+  : ['.brand','nav[aria-label=Main] a[href$="/projects/"]','nav[aria-label=Main] a[href$="/about/"]','nav[aria-label=Main] a[href$="/work/"]','nav[aria-label=Main] a[href$="/talk/"]','footer a[href$="/team/"]'];
+const B = import.meta.env.BASE_URL.replace(/\/$/,'');
 ---
-<div class="gd" data-guide hidden data-t={JSON.stringify(t)} data-b={`${B}/${lang}/`}>
+<div class="gd" data-guide hidden data-t={JSON.stringify(t)} data-sel={JSON.stringify(sel)} data-b={`${B}/${lang}/`}>
 <button type="button" class="gd-tab" aria-expanded="false" aria-controls="gd-p" aria-label={t.open}><Avatar mark/></button>
 <button type="button" class="gd-th" hidden tabindex="-1" aria-hidden="true"><span>{t.th}</span><i class="d1"></i><i class="d2"></i></button>
 <section id="gd-p" class="gd-p" hidden aria-labelledby="gd-h" tabindex="-1">
@@ -44,10 +52,9 @@ footer{padding-bottom:76px}
 @media print{.gd{display:none}}
 </style>
 <script is:inline>
-(()=>{const g=document.querySelector('[data-guide]');if(!g)return;const T=JSON.parse(g.dataset.t),B=g.dataset.b;
+(()=>{const g=document.querySelector('[data-guide]');if(!g)return;const T=JSON.parse(g.dataset.t),sel=JSON.parse(g.dataset.sel),B=g.dataset.b;
 let off=false;try{if(new URLSearchParams(location.search).get('guide')==='on')localStorage.removeItem('guide');off=localStorage.getItem('guide')==='off'}catch(e){}
 const tab=g.querySelector('.gd-tab'),p=g.querySelector('.gd-p'),menu=g.querySelector('.gd-menu'),st=g.querySelector('.gd-step'),s=g.querySelector('.gd-s'),c=g.querySelector('.gd-c'),back=g.querySelector('[data-g=back]'),next=g.querySelector('[data-g=next]');
-const sel=['.brand','nav[aria-label=Main] a[href$="/projects/"]','nav[aria-label=Main] a[href$="/about/"]','nav[aria-label=Main] a[href$="/work/"]','nav[aria-label=Main] a[href$="/talk/"]','footer a[href$="/team/"]'];
 let k=-1,hl=null;
 const clear=()=>{hl&&hl.classList.remove('tour-hl');hl=null};
 const step=n=>{clear();k=n;const el=document.querySelector(sel[k]);const txt=T.s[k];

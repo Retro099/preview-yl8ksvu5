@@ -1,0 +1,20 @@
+---
+// Two CVs only: English CV and 職務経歴書. Order depends on the page language.
+const { lang } = Astro.props;
+const B = import.meta.env.BASE_URL.replace(/\/$/,'');
+const en = `${B}/cv/Prithivi-Raj-Mohanta-CV-en.pdf`;
+const jaPdf = `${B}/cv/Prithivi-Raj-Mohanta-shokumukeirekisho-ja.pdf`;
+const items = lang==='ja'
+  ? [['職務経歴書', jaPdf], ['英語のCV', en]]
+  : lang==='fr'
+  ? [['CV (en anglais)', en], ['職務経歴書', jaPdf]]
+  : [['English CV', en], ['職務経歴書', jaPdf]];
+const cap = lang==='ja' ? '職務経歴書と英語のCV' : lang==='fr' ? 'Télécharger le CV' : 'Download CV';
+---
+<div class="cvdl" role="group" aria-label={cap}>
+{items.map(([label, href]) => <a class="btn ghost" href={href}>{label}</a>)}
+</div>
+<style>
+.cvdl{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.cvdl .btn{min-height:44px}
+</style>

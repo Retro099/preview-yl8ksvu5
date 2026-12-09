@@ -10,6 +10,7 @@
   "check:i18n": "node scripts/check-i18n.mjs"
  },
  "dependencies": {
+  "@astrojs/sitemap": "^3.7.7",
   "astro": "^5.0.0"
  }
 }

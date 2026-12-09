@@ -2,28 +2,31 @@
 import { SITE_NAME } from '../../config';
 import Base from '../../layouts/Base.astro'; import J from '../../components/J.astro';
 export { paths as getStaticPaths } from '../../data/paths';
-import PageHead from '../../components/PageHead.astro'; import Avatar from '../../components/Avatar.astro'; import latest from '../../data/latest.json';
+import PageHead from '../../components/PageHead.astro'; import Avatar from '../../components/Avatar.astro'; import CvDownloads from '../../components/CvDownloads.astro'; import latest from '../../data/latest.json';
 import { nowEn, nowJa } from '../../data/now';
+import { experience, education } from '../../data/profile';
 const days=[...new Set(latest.map(x=>x.date))].sort(); const end=new Date(days[days.length-1]+'T00:00:00Z');
 const span=Array.from({length:14},(_,i)=>{const d=new Date(end.getTime()-(13-i)*864e5).toISOString().slice(0,10);return [d,latest.filter(x=>x.date===d).length]});
 const mx=Math.max(1,...span.map(x=>x[1]));
 const { lang } = Astro.params; const ja = lang==='ja';
 ---
-<Base lang={lang} page="about" title={ja?'自己紹介':'About'}>
+<Base lang={lang} page="about" title={ja?'自己紹介':'About'} description={ja?'学歴、職歴、話せる言語。ゲーム開発からAIの評価までの道のりです。':'Education, work and languages. The path from game development to AI evaluation.'}>
 <div class="withnote"><div class="narrow">
 <PageHead eyebrow={ja?'プロフィール':'Who I am'} title={ja?'自己紹介':'About me'} intro={ja?'AIと機械学習のエンジニアです。始まりはゲーム開発でした。':'An AI and machine learning engineer who started in game development.'}/>
 <dl class="glance" aria-label={ja?'ひと目でわかる自己紹介':'At a glance'}>
 {(ja?[
  ['名前',SITE_NAME],
  ['拠点','インド'],
- ['いまの仕事','データサイエンティスト、Outlier（Scale AI）'],
- ['言葉','ヒンディー語、英語、ベンガル語、オディア語。2026年12月にJLPT N2を受験し、結果待ち'],
+ ['いまの仕事','データサイエンティスト（LLM評価・レッドチーミング）、Outlier（Scale AI）'],
+ ['言葉','ヒンディー語、英語、ベンガル語、オディア語、日本語（中級）。2026年12月にJLPT N2を受験済み、結果待ち'],
+ ['学歴',education.ja],
  ['主な道具','Python、LangGraph、RAGと検索（bge-m3、BM25、ChromaDB）、LLMによる情報抽出（Qwen）、LLMの評価、AIのセキュリティテスト、機械学習（XGBoost、SHAP）、FastAPI、Streamlit、Docker、自動テスト（CI）、Unreal Engine 4とC++、ウェブ制作（Astro、アニメーション）、コーチングとサポート'],
 ]:[
  ['Name',SITE_NAME],
  ['Based','India'],
- ['Current work','Data Scientist (LLM Evaluation), Outlier (Scale AI)'],
- ['Languages','Hindi, English, Bengali, Odia. JLPT N2 exam taken in December 2026, waiting for the result'],
+ ['Current work','Data Scientist (LLM Evaluation & Red Teaming), Outlier (Scale AI)'],
+ ['Languages','Hindi, English, Bengali, Odia and Japanese (intermediate). JLPT N2 exam taken in December 2026, waiting for the result'],
+ ['Education',education.en],
  ['Main tools','Python, LangGraph, RAG and search (bge-m3, BM25, ChromaDB), LLM information extraction (Qwen), LLM evaluation, AI security testing, machine learning (XGBoost, SHAP), FastAPI, Streamlit, Docker, automated tests (CI), Unreal Engine 4 and C++, web development (Astro, animation), coaching and guiding'],
 ]).map(([k,v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
 </dl>
@@ -31,17 +34,23 @@ const { lang } = Astro.params; const ja = lang==='ja';
 <J en="Hi, I'm Prithivi, an engineer based in India.">こんにちは、Prithiviです。インドを拠点にしているエンジニアです。</J>
 <J en="I started in game development. As a child I loved Tekken, and that love for games took me to my first job: working full time on games in Unreal Engine and C++, as part of a team.">始まりはゲーム開発でした。子どものころから「鉄拳」が大好きで、そのゲームへの思いが最初の仕事につながりました。正社員として、チームでUnreal EngineとC++を使ってゲームを作っていました。</J>
 <J en="Then I moved into AI and machine learning. I taught myself deep learning and neural networks. My hardware was limited, and LLMs and open source models were not common yet, so I built the foundation step by step.">そのあと、AIと機械学習の道に進みました。ディープラーニングとニューラルネットワークは独学です。使えるパソコンの性能は限られていて、LLMやオープンソースのモデルもまだ一般的ではありませんでした。だから、基礎を一歩ずつ積み上げました。</J>
-<J en="Now I have about 4 years in software, and I currently work as a Data Scientist (LLM Evaluation) at Outlier (Scale AI). In my own time I build AI tools for Japanese text and publish how I tested them.">いまはソフトウェアの仕事が約4年になり、Outlier（Scale AI）でデータサイエンティストとして働いています。個人では、日本語の文書を扱うAIツールを作り、テストの方法を公開しています。</J>
+<J en="Now I have about 4 years in software, and I currently work as a Data Scientist (LLM Evaluation & Red Teaming) at Outlier (Scale AI). In my own time I build AI tools for Japanese text and publish how I tested them.">いまはソフトウェアの仕事が約4年になり、Outlier（Scale AI）でデータサイエンティスト（LLM評価・レッドチーミング）として働いています。個人では、日本語の文書を扱うAIツールを作り、テストの方法を公開しています。</J>
 <J en="Anime got me interested in Japan's towns and culture, and I respect the care for others and the punctuality I see in Japan.">アニメを見て日本の町や文化に興味を持ち、日本で見る、相手を大切にする心や時間を守る姿勢を尊敬しています。</J>
-<J en="I took the JLPT N2 exam in December 2026 and I am waiting for the result. I speak Hindi, English, Bengali and Odia.">2026年12月にJLPT N2を受験し、結果を待っています。ヒンディー語、英語、ベンガル語、オディア語を話します。</J>
+<J en="I took the JLPT N2 exam in December 2026 and I am waiting for the result. I speak Hindi, English, Bengali, Odia and Japanese.">2026年12月にJLPT N2を受験済み、結果待ちです。ヒンディー語、英語、ベンガル語、オディア語、日本語を話します。</J>
 </> : <>
 <p>Hi, I'm Prithivi, an engineer based in India.</p>
 <p>I started in game development. As a child I loved Tekken, and that love for games took me to my first job: working full time on games in Unreal Engine and C++, as part of a team.</p>
 <p>Then I moved into AI and machine learning. I taught myself deep learning and neural networks. My hardware was limited, and LLMs and open source models were not common yet, so I built the foundation step by step.</p>
-<p>Now I have about 4 years in software, and I currently work as a Data Scientist (LLM Evaluation) at Outlier (Scale AI). In my own time I build AI tools for Japanese text and publish how I tested them.</p>
+<p>Now I have about 4 years in software, and I currently work as a Data Scientist (LLM Evaluation & Red Teaming) at Outlier (Scale AI). In my own time I build AI tools for Japanese text and publish how I tested them.</p>
 <p>Anime got me interested in Japan's towns and culture, and I respect the care for others and the punctuality I see in Japan.</p>
-<p>I took the JLPT N2 exam in December 2026 and I am waiting for the result. I speak Hindi, English, Bengali and Odia.</p>
+<p>I took the JLPT N2 exam in December 2026 and I am waiting for the result. I speak Hindi, English, Bengali, Odia and Japanese.</p>
 </>}
+<h2>{ja?'職歴':'Work'}</h2>
+<ul class="xp">{experience.map(x => { const role=ja?x.roleJa:x.role; const org=ja?(x.orgJa??x.org):x.org; const show=org && !role.includes(org); return <li><p><strong>{role}</strong>{show?` · ${org}`:''}</p><p class="mut">{ja?x.whenJa:x.when}</p><p>{ja?x.lineJa:x.line}</p></li>})}</ul>
+<h2>{ja?'学歴':'Education'}</h2>
+<p>{ja?education.ja:education.en}</p>
+<h2>{ja?'CV':'CV'}</h2>
+<CvDownloads lang={lang}/>
 <h2>{ja?'連絡先':'Say hello'}</h2>
 <p>{ja?'メール、LinkedIn、GitHub、Topmateへのリンクは、どのページでもいちばん下にあります。':'My email, LinkedIn, GitHub and Topmate links are at the bottom of every page.'}</p>
 </div>

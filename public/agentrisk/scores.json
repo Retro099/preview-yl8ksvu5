@@ -1,0 +1,15 @@
+{
+  "task": "SemEval-2027 Task 10 AgentRisk",
+  "subtask": "1",
+  "model": "Qwen3.8-27B",
+  "metric": "MAE",
+  "cv": "5-fold",
+  "mean": 0.327,
+  "own_baseline": {
+    "model": "TF-IDF",
+    "metric": "MAE",
+    "mean": 0.426
+  },
+  "training_rows": 568,
+  "status": "unofficial, development stage, cross-validated on training data"
+}
