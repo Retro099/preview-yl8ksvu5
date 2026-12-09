@@ -1,2 +1,4 @@
 User-agent: *
-Disallow: /
+Allow: /
+
+Sitemap: https://retro099.github.io/preview-yl8ksvu5/sitemap-index.xml

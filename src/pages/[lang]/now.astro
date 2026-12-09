@@ -5,7 +5,7 @@ import { nowEn, nowJa } from '../../data/now';
 const { lang } = Astro.params; const ja = lang==='ja';
 const items = ja ? nowJa : nowEn;
 ---
-<Base lang={lang} recruiter={false} page="now" title={ja?'いま':'Now'}>
+<Base lang={lang} recruiter={false} page="now" title={ja?'いま':'Now'} description={ja?'2026年12月に取り組んでいること。AgentRisk、商談メモのサービス、JLPT N2です。':'What Prithivi Raj Mohanta is doing in December 2026: AgentRisk, the meeting-notes service, and the JLPT N2 exam.'}>
 <h1>{ja?'いま、していること':'Now'}</h1>
 <p class="when"><time datetime="2026-12">{ja?'2026年12月 更新':'Updated December 2026'}</time></p>
 <ul>

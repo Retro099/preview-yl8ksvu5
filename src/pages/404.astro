@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro'; import Avatar from '../components/Avatar.astro';
 const _b = import.meta.env.BASE_URL; const B = _b.endsWith('/') ? _b.slice(0, -1) : _b;
 ---
-<Base lang="en" title="Page not found" description="This page does not exist.">
+<Base lang="en" title="Page not found" description="This page does not exist." noindex>
 <script is:inline define:vars={{B}}>if(location.pathname.startsWith(B+'/ja/'))location.replace(B+'/ja/404/');</script>
 <div class="nf"><Avatar size={140}/>
 <h1>Page not found</h1><p>This page doesn't exist or has moved.</p>

@@ -8,7 +8,7 @@ try {
   if (!r.ok) throw new Error('HTTP ' + r.status);
   const items = (await r.json()).items
     .map(i => ({ repo: i.repository_url.split('/').pop(), title: i.title, url: i.html_url, date: i.closed_at?.slice(0,10) }))
-    .filter(i => !i.repo.startsWith('preview-'))
+    .filter(i => !i.repo.startsWith('preview-') && i.repo !== 'akechi-preview' && i.repo !== 'credit-card-fraud-detection')
     .sort((a,b) => b.date.localeCompare(a.date)).slice(0,5);
   if (!items.length) throw new Error('empty');
   fs.writeFileSync(out, JSON.stringify(items, null, 2));

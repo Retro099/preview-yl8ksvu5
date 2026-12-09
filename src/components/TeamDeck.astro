@@ -46,7 +46,7 @@ if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.fo
 <script is:inline>
 // v6.2: tap an agent card = short cute nonsense babble (synthesised, no words, no speech). Only on tap, only if Sound is on.
 (()=>{let ctx=null,rv=null;const W=window.AudioContext||window.webkitAudioContext;if(!W)return;
-const P={study:[520,1],docs:[440,2],github:[380,3],programs:[600,4],overseas:[480,5],topmate:[660,6],site:[560,7]};
+const P={study:[520,1],docs:[440,2],github:[380,3],topmate:[660,6],site:[560,7]};
 const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
 const bus=c=>{if(rv)return rv;const out=c.createGain();out.gain.value=.9;const d=c.createDelay(),fb=c.createGain(),wet=c.createGain(),lp=c.createBiquadFilter();d.delayTime.value=.09;fb.gain.value=.28;wet.gain.value=.22;lp.type='lowpass';lp.frequency.value=2600;
 out.connect(c.destination);out.connect(d);d.connect(lp).connect(fb).connect(d);lp.connect(wet).connect(c.destination);return rv=out};

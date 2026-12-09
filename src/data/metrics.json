@@ -13,16 +13,11 @@
     "hand_checked": 15,
     "missed_question": 12
   },
-  "fraud": {
-    "recall": "0.84",
-    "precision": "0.88",
-    "fraud_rate": "0.172%",
-    "test_rows": "56,962",
-    "test_frauds": 98
-  },
   "semeval": {
     "mae": "0.327",
     "tfidf": "0.426",
-    "lower": "23%"
+    "lower": "23%",
+    "folds": 5,
+    "rows": 568
   }
 }

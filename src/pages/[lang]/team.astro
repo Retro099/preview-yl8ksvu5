@@ -4,6 +4,7 @@ import PageHead from '../../components/PageHead.astro'; import TeamDeck from '..
 import { timeline } from '../../data/team';
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const ENT = [...timeline].reverse().map(([v,t,en,jp,d])=>({d:d||'2026-10-25', k:'ag', v, t, en, jp}));
+const newest = ENT[0]?.v;
 const GROUPS = [...new Set(ENT.map(e=>e.d))].sort().reverse().map(d=>[d, ENT.filter(e=>e.d===d)]);
 export { paths as getStaticPaths } from '../../data/paths';
 const { lang } = Astro.params; const ja = lang==='ja';
@@ -23,7 +24,7 @@ const T = ja ? {
  meH:'What I do', meL:['Decide','Check every claim','Send everything myself'],
 };
 ---
-<Base lang={lang} page="team" title={T.title} description={T.line}>
+<Base lang={lang} page="team" title={T.title} description={ja?'調べて作るときに使うエージェントチームと、このサイトの版の記録です。':'The agent team used to research and build, and the version history of this site.'}>
 <PageHead eyebrow={T.eb} title={T.title} intro={T.line}/>
 <section aria-label={T.title}><TeamDeck lang={lang}/></section>
 <section class="roles">
@@ -32,7 +33,7 @@ const T = ja ? {
 </section>
 <section id="history" class="hist"><h2>{T.hist}</h2>
 <p class="mut">{T.histNote}</p>
-<div class="wfs" tabindex="0" role="region" aria-label={T.scr}>{GROUPS.map(([d,items]) => <section class="wfg"><h3 class="wfd"><time datetime={d}>{ja?`${+d.slice(0,4)}年${+d.slice(5,7)}月${+d.slice(8)}日`:`${+d.slice(8)} ${MONTHS[+d.slice(5,7)-1]} ${d.slice(0,4)}`}</time></h3><ol class="wfl">{items.map(e => <li class="wfe ag"><span class="wtag">{T.ag}</span><span class="wt"><strong>{e.v}</strong> {e.t==='—' ? null : e.t ? <time class="mut" datetime={`${d}T${e.t}+05:30`}>{e.t}</time> : <span class="mut">({T.now})</span>}</span><span class="wd">{ja?e.jp:e.en}</span></li>)}</ol></section>)}</div>
+<div class="wfs" tabindex="0" role="region" aria-label={T.scr}>{GROUPS.map(([d,items]) => <section class="wfg"><h3 class="wfd"><time datetime={d}>{ja?`${+d.slice(0,4)}年${+d.slice(5,7)}月${+d.slice(8)}日`:`${+d.slice(8)} ${MONTHS[+d.slice(5,7)-1]} ${d.slice(0,4)}`}</time></h3><ol class="wfl">{items.map(e => <li class="wfe ag"><span class="wtag">{T.ag}</span><span class="wt"><strong>{e.v}</strong> {e.v===newest && !e.t ? <span class="mut">({T.now})</span> : e.t && e.t!=='—' ? <time class="mut" datetime={`${d}T${e.t}+05:30`}>{e.t}</time> : null}</span><span class="wd">{ja?e.jp:e.en}</span></li>)}</ol></section>)}</div>
 <p class="wfact">{T.facts}</p>
 </section>
 <style>.wfs{max-height:28rem;overflow-y:auto;overscroll-behavior-y:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:14px;padding:0 .8rem .8rem;background:var(--card);box-shadow:0 6px 18px rgba(20,30,50,.08)}
