@@ -49,7 +49,8 @@ const homeDesc = ja
 <style>.npc{border-top:3px solid #2e9e5b;margin:1.2rem 0}.npc h2{margin:.4rem 0}.npk{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin:0}.badge{display:inline-flex;align-items:center;gap:.35em;padding:.15rem .6rem;border-radius:999px;font-size:.8rem;font-weight:700;white-space:nowrap}.badge.live{background:#e5f6ea;color:#146c36;border:1px solid #2e9e5b}.badge.live::before{content:'';width:.5em;height:.5em;border-radius:50%;background:#2e9e5b}</style>
 <section id="projects" aria-labelledby="pj-h"><h2 id="pj-h">{ja?'プロジェクト：それぞれが示すこと':'Projects: what each one shows'}</h2><p class="mut">{ja?'各プロジェクトのページに、測り方と限界を書いています。':'Each project page records how it was measured and where it falls short.'}</p><FlashDeck lang={lang}/></section>
 
-<section class="split" id="now">
+<section id="now">
+<div class="split">
 <div class="card"><h2>{ja?'いま':'Now'}</h2>
 <p class="mut"><time datetime="2026-12">{ja?'2026年12月 更新':'Updated December 2026'}</time></p>
 <ul>{now.map(t => <li>{t}</li>)}</ul>
@@ -58,6 +59,7 @@ const homeDesc = ja
 {latest.length ? <ul class="dated">{latest.map(i => <li><time datetime={i.date}>{fmt(i.date)}</time><span><a href={i.url} translate="no">{i.title}</a> <span class="mut">· {i.repo}</span></span></li>)}</ul>
  : <p class="mut">{ja?'更新の一覧を読み込めませんでした。':'The list could not be loaded at build time.'}</p>}
 <a href={C.github}>{ja?'GitHubで見る →':'All activity on GitHub →'}</a></div>
+</div>
 </section>
 
 <section class="doors"><div class="grid2">
