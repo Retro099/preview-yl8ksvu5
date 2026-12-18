@@ -905,5 +905,6 @@
   "I designed and built all 27 pages, responsive mobile/desktop layouts (including a 3-column desktop footer), SEO metadata, GA4, an Articles section, a Python link-parity verifier, and a Japanese handover guide.": "J’ai conçu et développé les 27 pages, la mise en page responsive (dont un pied de page à 3 colonnes sur ordinateur), le SEO, GA4, la section Articles, un vérificateur Python et un guide de passation en japonais.",
   "Shipped to production at akechi-sun.com with 27 verified pages, Google Analytics 4, Google Search Console sitemap indexing, and an Articles section.": "Déployé en production sur akechi-sun.com avec 27 pages vérifiées, Google Analytics 4, indexation Search Console et une section Articles.",
   "Static site with no backend database or payment gateway; inquiries route through official LINE and email.": "Site statique sans base de données ni paiement en ligne ; les demandes passent par LINE officiel et e-mail.",
-  "Hand over future article publishing to the client using a beginner-friendly Claude + GitHub guide.": "Transmettre la publication des futurs articles à la cliente via un guide simple Claude + GitHub."
+  "Hand over future article publishing to the client using a beginner-friendly Claude + GitHub guide.": "Transmettre la publication des futurs articles à la cliente via un guide simple Claude + GitHub.",
+  "AKECHI-SUN: bilingual Japanese tutoring site (": "AKECHI-SUN : site bilingue de cours de japonais ("
 }
