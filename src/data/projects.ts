@@ -2,6 +2,9 @@ import m from './metrics.json';
 const c=m.crm, r=m.rag, s=m.semeval;
 // Flashcard fields. Full measured results live on the project page. Numbers come from metrics.json only.
 export const flash = {
+ 'akechi-sun': { big:'EN / JA',
+   en:{ label:'bilingual pages live (27)', helps:'Helps an independent online Japanese instructor reach students in English and Japanese.', limit:'Client-facing static delivery on GitHub Pages; inquiries route directly to official LINE and email.' },
+   ja:{ label:'独自ドメインで公開中（全27ページ）', helps:'オンライン日本語講師が英語・日本語の学習者に届けるための事業サイトです。', limit:'GitHub Pages上の静的サイトで、問い合わせは公式LINEとメールへ誘導する構成です。' } },
  'agentrisk': { big:s.mae,
    en:{ label:'Subtask 1 MAE, 5-fold cross-validation', helps:'A development baseline for risk level on multi-turn agent trajectories.', limit:'This number is Subtask 1 only, cross-validated on the training set. It is the current development baseline, ahead of the official evaluation.' },
    ja:{ label:'Subtask 1のMAE（5分割交差検証）', helps:'複数ターンのエージェント行動系列で、リスクの高さを推定する開発ベースラインです。', limit:'この数字はSubtask 1だけで、学習データでの交差検証です。公式評価の前の、現在の開発ベースラインです。' } },
