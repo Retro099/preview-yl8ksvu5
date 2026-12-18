@@ -10,7 +10,7 @@ const strip = (h) => h.replace(/<rt>.*?<\/rt>/g,'').replace(/<[^>]+>/g,'');
 <div class="deckw">
 <p class="hint mut small" aria-hidden="true">{ja?'← 左右にスワイプ · タップで裏返す →':'← Swipe · tap a card to flip →'}</p>
 <div class="deck" data-deck>
-{projects.map(p => { const F = flash[p.slug]; const t = ja ? F.ja : F.en; const name = ja ? strip(p.ja.title) : p.en.title; return (
+{projects.filter(p => flash[p.slug]).map(p => { const F = flash[p.slug]; const t = ja ? F.ja : F.en; const name = ja ? strip(p.ja.title) : p.en.title; return (
 <div class={`fc ${TINT[p.slug]}`}>
 <div class="fc-in">
 <button type="button" class="face front" aria-pressed="false">

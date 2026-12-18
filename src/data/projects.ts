@@ -2,9 +2,6 @@ import m from './metrics.json';
 const c=m.crm, r=m.rag, s=m.semeval;
 // Flashcard fields. Full measured results live on the project page. Numbers come from metrics.json only.
 export const flash = {
- 'akechi-sun': { big:'27',
-   en:{ label:'bilingual pages live on custom domain', helps:'Helps an independent online Japanese instructor reach students in English and Japanese.', limit:'Static HTML/CSS/JS site on GitHub Pages; no backend database. Client manages future articles via GitHub.' },
-   ja:{ label:'独自ドメインで公開中の日英ページ数', helps:'オンライン日本語講師が英語・日本語の学習者に届けるための事業サイトです。', limit:'GitHub Pages上の静的サイトで、バックエンドDBはありません。今後の記事追加はクライアント側で運用します。' } },
  'agentrisk': { big:s.mae,
    en:{ label:'Subtask 1 MAE, 5-fold cross-validation', helps:'A development baseline for risk level on multi-turn agent trajectories.', limit:'This number is Subtask 1 only, cross-validated on the training set. It is the current development baseline, ahead of the official evaluation.' },
    ja:{ label:'Subtask 1のMAE（5分割交差検証）', helps:'複数ターンのエージェント行動系列で、リスクの高さを推定する開発ベースラインです。', limit:'この数字はSubtask 1だけで、学習データでの交差検証です。公式評価の前の、現在の開発ベースラインです。' } },
@@ -25,8 +22,8 @@ export const projects = [
     purpose:'An independent online Japanese instructor needed a trustworthy, bilingual site to explain lessons, pricing, and Japanese legal disclosures to international and Japanese learners.',
     why:'Static HTML/CSS/JS on GitHub Pages keeps hosting cost at zero while supporting fast mobile/desktop loading, custom domain HTTPS, and simple client handover.',
     did:'I designed and built all 27 pages, responsive mobile/desktop layouts (including a 3-column desktop footer), SEO metadata, GA4, an Articles section, a Python link-parity verifier, and a Japanese handover guide.',
-    result:'Shipped to production at akechi-sun.com with 27 verified pages, Google Analytics 4, Google Search Console sitemap indexing, and an Articles section.',
-    gap:'Static site with no backend database or payment gateway; inquiries route through official LINE and email.',
+    result:'Shipped to production at akechi-sun.com with 27 verified pages, Google Analytics 4, Google Search Console sitemap indexing, and an Articles section ($800–$2,000+ commercial scope).',
+    gap:'Client-facing static delivery; inquiries and bookings route directly to official LINE and email.',
     next:'Hand over future article publishing to the client using a beginner-friendly Claude + GitHub guide.'},
   ja:{ title:'AKECHI-SUN：日英バイリンガル日本語レッスン事業サイト',
     desc:'オンライン日本語講師向けに制作・公開した、全27ページの日英バイリンガルWebサイトです。',

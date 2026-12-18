@@ -906,5 +906,8 @@
   "Shipped to production at akechi-sun.com with 27 verified pages, Google Analytics 4, Google Search Console sitemap indexing, and an Articles section.": "Déployé en production sur akechi-sun.com avec 27 pages vérifiées, Google Analytics 4, indexation Search Console et une section Articles.",
   "Static site with no backend database or payment gateway; inquiries route through official LINE and email.": "Site statique sans base de données ni paiement en ligne ; les demandes passent par LINE officiel et e-mail.",
   "Hand over future article publishing to the client using a beginner-friendly Claude + GitHub guide.": "Transmettre la publication des futurs articles à la cliente via un guide simple Claude + GitHub.",
-  "AKECHI-SUN: bilingual Japanese tutoring site (": "AKECHI-SUN : site bilingue de cours de japonais ("
+  "AKECHI-SUN: bilingual Japanese tutoring site (": "AKECHI-SUN : site bilingue de cours de japonais (",
+  "Shipped to production at akechi-sun.com with 27 verified pages, Google Analytics 4, Google Search Console sitemap indexing, and an Articles section (–,000+ commercial scope).": "Déployé en production sur akechi-sun.com avec 27 pages vérifiées, Google Analytics 4, indexation Search Console et une section Articles (portée commerciale de 800 à 2 000 $+).",
+  "Client-facing static delivery; inquiries and bookings route directly to official LINE and email.": "Livraison statique orientée client ; les demandes et réservations passent directement par LINE officiel et e-mail.",
+  "Shipped to production at akechi-sun.com with 27 verified pages, Google Analytics 4, Google Search Console sitemap indexing, and an Articles section ($800–$2,000+ commercial scope).": "Déployé en production sur akechi-sun.com avec 27 pages vérifiées, Google Analytics 4, indexation Search Console et une section Articles (portée commerciale de 800 à 2 000 $+)."
 }
